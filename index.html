@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo | Organize Your Life</title>
+    <meta name="description" content="A premium, minimal, and highly productive Todo application to manage your daily tasks with ease.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <main class="app-container">
+        <header>
+            <div class="logo">
+                <img width="45" height="40" src="https://img.icons8.com/nolan/64/tasklist.png" alt="tasklist"/>                
+                <h1>Todo</h1>
+            </div>
+            <p class="subtitle">Focus on what matters most.</p>
+        </header>
+
+        <section class="input-section">
+            <form id="todo-form">
+                <div class="input-wrapper">
+                    <input type="text" id="todo-input" placeholder="What needs to be done?" autocomplete="off">
+                    <button type="submit" id="add-btn" aria-label="Add Task">
+                        <i data-lucide="plus"></i>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </section>
+
+        <section class="todo-list-container">
+            <ul id="todo-list">
+                <!-- Todos will be injected here -->
+            </ul>
+            <div id="empty-state" class="empty-state">
+                <i data-lucide="clipboard-list" class="empty-icon"></i>
+                <p>No tasks yet. Start by adding one above!</p>
+            </div>
+        </section>
+
+        <footer>
+            <div class="stats">
+                <span id="items-left">0 items left</span>
+            </div>
+            <button id="clear-completed" class="clear-btn">Clear Completed</button>
+        </footer>
+    </main>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <h2>Edit Task</h2>
+            <input type="text" id="edit-input">
+            <div class="modal-actions">
+                <button id="cancel-edit" class="btn-secondary">Cancel</button>
+                <button id="save-edit" class="btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
